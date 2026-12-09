@@ -142,14 +142,24 @@ async function asegurarConexion() {
       if (!secretState?.result) {
         await CapacitorSQLite.setEncryptionSecret({ passphrase: generarClaveAleatoriaHex() });
       }
-      await CapacitorSQLite.createConnection({
-        database: DB_NAME,
-        version: 1,
-        encrypted: true,
-        mode: 'secret',
-        readonly: false
-      });
-      await CapacitorSQLite.open({ database: DB_NAME, readonly: false });
+      try {
+        await CapacitorSQLite.createConnection({
+          database: DB_NAME,
+          version: 1,
+          encrypted: true,
+          mode: 'secret',
+          readonly: false
+        });
+      } catch (err) {
+        if (!String(err?.message || '').toLowerCase().includes('already exists')) {
+          throw err;
+        }
+      }
+      const openState = await CapacitorSQLite.isDBOpen({ database: DB_NAME, readonly: false })
+        .catch(() => ({ result: false }));
+      if (!openState?.result) {
+        await CapacitorSQLite.open({ database: DB_NAME, readonly: false });
+      }
       await CapacitorSQLite.execute({ database: DB_NAME, statements: SCHEMA_SQL, transaction: true });
     })().catch((err) => {
       conexionListaPromise = null;

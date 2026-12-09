@@ -78,7 +78,7 @@ export default function ActualizacionAppCard() {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            placeholder="tu-usuario/pastillero"
+            placeholder="CamiloHI96/Pastillero"
             value={repo}
             onChange={(e) => setRepo(e.target.value)}
             className="w-full h-12 px-3.5 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs sm:text-sm font-mono font-semibold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500"

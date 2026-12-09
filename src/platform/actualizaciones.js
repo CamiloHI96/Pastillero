@@ -5,12 +5,13 @@ import { APP_VERSION_ACTUAL } from './entorno.js';
 import { abrirEnlaceExternoPlataforma } from './archivos.js';
 
 export const GITHUB_REPO_KEY = 'pastillero_github_repo';
+export const DEFAULT_GITHUB_REPO = 'CamiloHI96/Pastillero';
 const REPO_PATTERN = /^[a-zA-Z0-9._-]+\/[a-zA-Z0-9._-]+$/;
 
 export function leerRepoGithubGuardado(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
   const guardado = storage?.getItem(GITHUB_REPO_KEY) || '';
   const desdeEnv = typeof import.meta !== 'undefined' ? import.meta.env?.VITE_GITHUB_REPO || '' : '';
-  return guardado || desdeEnv || '';
+  return guardado || desdeEnv || DEFAULT_GITHUB_REPO;
 }
 
 export function normalizarRepoGithub(entrada) {
