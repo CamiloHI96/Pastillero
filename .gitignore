@@ -1,0 +1,50 @@
+# Dependencias y build web
+node_modules/
+dist/
+dev-dist/
+.vite/
+
+# Documentación y configuración interna del agente (solo local)
+AGENTS.md
+CHANGELOG.md
+COMANDOS.md
+PROJECT_STRUCTURE.md
+PROYECTO.md
+.agents/
+
+# Variables de entorno, secretos y firmas móviles
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+key.properties
+google-services.json
+AuthKey_*.p8
+
+# Evidencias locales y copias de seguridad personales
+Prueba/
+Pastillero_*.json
+*backup*.json
+backups/
+
+# Binarios y compilaciones Android / iOS
+*.apk
+*.aab
+*.ipa
+android/.gradle/
+android/app/build/
+android/app/release/
+android/local.properties
+android/app/src/main/assets/public/
+ios/App/Pods/
+ios/DerivedData/
+ios/App/App/public/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

@@ -1,0 +1,50 @@
+name: CI Verificación y APK Debug
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verificar-y-android-debug:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Verificar sintaxis, CSP y modularidad
+        run: npm run lint
+
+      - name: Ejecutar suite unitaria
+        run: npm test
+
+      - name: Compilar bundle web y sincronizar Capacitor
+        run: npm run cap:sync
+
+      - name: Compilar APK Debug Android
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Subir APK Debug como artefacto de prueba
+        uses: actions/upload-artifact@v4
+        with:
+          name: pastillero-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14

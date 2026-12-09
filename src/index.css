@@ -1,0 +1,308 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :is(button, a, input, select, textarea, summary, [role="tab"], [role="switch"]):focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+  }
+
+  .dark :is(button, a, input, select, textarea, summary, [role="tab"], [role="switch"]):focus-visible {
+    outline-color: #38bdf8;
+  }
+}
+
+@layer components {
+  .input-pastillero {
+    @apply w-full h-12 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-medium text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-sky-500;
+  }
+}
+
+progress.pastillero-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.625rem;
+  border: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  background-color: rgb(255 255 255 / 0.25);
+}
+
+progress.pastillero-progress::-webkit-progress-bar {
+  background-color: rgb(255 255 255 / 0.25);
+  border-radius: 9999px;
+}
+
+progress.pastillero-progress::-webkit-progress-value {
+  background-color: #ffffff;
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+progress.pastillero-progress::-moz-progress-bar {
+  background-color: #ffffff;
+  border-radius: 9999px;
+}
+
+progress.pastillero-progress-ok::-webkit-progress-value {
+  background-color: #6ee7b7;
+}
+
+progress.pastillero-progress-ok::-moz-progress-bar {
+  background-color: #6ee7b7;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Distribución adaptativa de botones por contenedor (Container Queries) */
+.tomas-container {
+  container-type: inline-size;
+}
+
+.tomas-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.tomas-grid-multi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (min-width: 440px) {
+  .tomas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tomas-grid-multi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@supports (container-type: inline-size) {
+  @media (min-width: 440px) {
+    .tomas-grid {
+      grid-template-columns: 1fr;
+    }
+    .tomas-grid-multi {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 356px) {
+    .tomas-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 420px) {
+    .tomas-grid-multi {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+/* Tipografía fluida por contenedor para nombres farmacológicos largos (ej. ESPIRONOLACTONA) */
+.med-title-fluid {
+  font-size: clamp(1.1rem, 4.8vw, 1.35rem);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+@supports (font-size: 1cqi) {
+  .med-title-fluid {
+    font-size: clamp(1.1rem, 5.4cqi, 1.35rem);
+  }
+}
+
+.a11y-large-text .med-title-fluid {
+  font-size: clamp(1.25rem, 6.2cqi, 1.55rem);
+}
+
+/* Secciones desplegables nativas (<details>) en Perfil */
+.accordion-details > summary {
+  list-style: none;
+}
+
+.accordion-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-details[open] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+@keyframes shimmer-medico {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fadeInSoft {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.14) 25%,
+    rgba(56, 189, 248, 0.22) 50%,
+    rgba(148, 163, 184, 0.14) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-medico 1.4s ease-in-out infinite;
+}
+
+.animate-in {
+  animation: fadeInSoft 0.2s ease-out both;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 12s linear infinite;
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 0.18s ease-out, transform 0.18s ease-out, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .animate-in,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  dialog[open] {
+    transition: none !important;
+  }
+}
+
+/* Accesibilidad Global */
+html.a11y-large-text {
+  font-size: 118.75%;
+}
+
+html.a11y-large-text body {
+  line-height: 1.5;
+}
+
+html.a11y-high-contrast:not(.dark) body {
+  background-color: #ffffff;
+  color: #020617;
+}
+
+html.a11y-high-contrast:not(.dark) .text-slate-400,
+html.a11y-high-contrast:not(.dark) .text-slate-500,
+html.a11y-high-contrast:not(.dark) .text-slate-600 {
+  color: #0f172a !important;
+}
+
+html.a11y-high-contrast:not(.dark) .border-slate-200,
+html.a11y-high-contrast:not(.dark) .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+html.a11y-high-contrast.dark body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+html.a11y-high-contrast.dark .text-slate-400,
+html.a11y-high-contrast.dark .text-slate-500,
+html.a11y-high-contrast.dark .text-slate-300 {
+  color: #f8fafc !important;
+}
+
+html.a11y-high-contrast.dark .border-slate-700,
+html.a11y-high-contrast.dark .border-slate-800 {
+  border-color: #cbd5e1 !important;
+}
+
+html.a11y-high-contrast :is(button, a, input, select, [role="tab"], [role="switch"]):focus-visible {
+  outline: 3px solid #0284c7 !important;
+  outline-offset: 2px;
+}
+
+html.a11y-high-contrast.dark :is(button, a, input, select, [role="tab"], [role="switch"]):focus-visible {
+  outline: 3px solid #38bdf8 !important;
+  outline-offset: 2px;
+}
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+    size: auto;
+  }
+
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  dialog[open] {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+  }
+
+  dialog[open] section,
+  dialog[open] li,
+  dialog[open] tr {
+    break-inside: avoid;
+  }
+}
